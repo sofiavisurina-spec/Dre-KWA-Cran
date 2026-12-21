@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>Dre KWA Cra</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">K</div>
+      <div><div class="brand">Dre <span>KWA</span> Cra</div><div class="subbrand">ЗАКРЫТЫЙ МЕССЕНДЖЕР</div></div>
+      <button id="logoutBtn" class="icon-btn hidden" title="Выйти">↗</button>
+    </header>
+
+    <section id="configNotice" class="notice hidden">
+      <b>Нужно подключить сервер.</b>
+      Открой <code>app.js</code> и вставь URL и публичный ключ проекта Supabase. Инструкция — в README.
+    </section>
+
+    <section id="authView" class="auth-card">
+      <div class="eyebrow">PRIVATE SPACE · ONLY FRIENDS</div>
+      <h1>Твоя компания.<br><span>Твоё пространство.</span></h1>
+      <p class="muted">Закрытый чат для друзей. Войти можно только с кодом-приглашением.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Войти</button>
+        <button class="tab" data-tab="signup">Создать аккаунт</button>
+      </div>
+      <form id="loginForm" class="form">
+        <label>Email<input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+        <label>Пароль<input id="loginPassword" type="password" placeholder="Твой пароль" autocomplete="current-password" required minlength="6"></label>
+        <button class="primary" type="submit">Войти <span>→</span></button>
+      </form>
+      <form id="signupForm" class="form hidden">
+        <label>Имя в чате<input id="signupName" type="text" placeholder="Например, Dream" maxlength="24" required></label>
+        <label>Email<input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+        <label>Пароль<input id="signupPassword" type="password" placeholder="Не менее 6 символов" autocomplete="new-password" required minlength="6"></label>
+        <label>Код приглашения<input id="inviteCode" type="text" placeholder="Код от друга" required maxlength="32"></label>
+        <button class="primary" type="submit">Вступить в Dre KWA Cra <span>→</span></button>
+      </form>
+      <div id="authStatus" class="status" role="status"></div>
+      <div class="tiny-note"><span class="dot"></span> Посторонние не увидят ваши чаты</div>
+    </section>
+
+    <section id="appView" class="app-card hidden">
+      <aside class="sidebar">
+        <div class="profile-row"><div class="avatar" id="myAvatar">D</div><div class="profile-meta"><b id="myName">Профиль</b><small>в сети</small></div><button id="newChatBtn" class="new-chat" title="Новый чат">＋</button></div>
+        <div class="section-label">ТВОИ ЧАТЫ</div>
+        <div id="chatList" class="chat-list"><div class="empty-small">Пока нет переписок.<br>Создай чат с другом.</div></div>
+        <div class="invite-panel"><div class="section-label">ПРИГЛАСИТЬ ДРУГА</div><p>Передай другу свой код.</p><div class="invite-line"><code id="myInvite">—</code><button id="copyInvite" class="copy-btn">Копировать</button></div></div>
+      </aside>
+      <section class="conversation">
+        <div id="emptyChat" class="empty-chat"><div class="empty-icon">✦</div><h2>Здесь начинается общение</h2><p>Выбери чат слева или создай новый.</p></div>
+        <div id="chatRoom" class="chat-room hidden">
+          <div class="chat-head">
+            <div class="avatar small" id="peerAvatar">D</div>
+            <div class="peer-meta"><b id="peerName">Друг</b><small>Личный чат</small></div>
+            <div class="call-actions">
+              <button id="audioCallBtn" class="call-btn" title="Голосовой звонок" aria-label="Голосовой звонок">☎</button>
+              <button id="videoCallBtn" class="call-btn" title="Видеозвонок" aria-label="Видеозвонок">▣</button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+          <form id="messageForm" class="composer"><input id="messageInput" maxlength="4000" placeholder="Написать сообщение…" autocomplete="off"><button class="send-btn" type="submit">➤</button></form>
+        </div>
+      </section>
+    </section>
+    <footer> DRE KWA CRA <span>•</span> PRIVATE BY INVITE </footer>
+  </main>
+
+  <section id="callOverlay" class="call-overlay hidden" aria-label="Звонок">
+    <div class="call-window">
+      <div class="call-top"><div><div class="eyebrow">DRE KWA CRA · CALL</div><h2 id="callTitle">Звонок</h2><p id="callStatus">Подключение…</p></div><div class="call-live"><span></span> LIVE</div></div>
+      <div class="video-stage">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div id="remotePlaceholder" class="remote-placeholder"><div class="avatar call-avatar" id="callPeerAvatar">D</div><b id="callPeerName">Друг</b><small>Ожидание видео…</small></div>
+        <video id="localVideo" autoplay playsinline muted class="local-video"></video>
+      </div>
+      <div class="call-controls">
+        <button id="muteBtn" class="round-control" title="Выключить микрофон">🎙</button>
+        <button id="cameraBtn" class="round-control" title="Выключить камеру">▣</button>
+        <button id="shareScreenBtn" class="round-control" title="Демонстрация экрана">▤</button>
+        <button id="endCallBtn" class="round-control end-call" title="Завершить звонок">☎</button>
+      </div>
+      <div class="call-foot">Звонки работают между участниками чата при подключённом Supabase. Для демонстрации экрана браузер запросит разрешение.</div>
+    </div>
+  </section>
+
+  <dialog id="newChatDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Закрыть">×</button></form>
+    <div class="eyebrow">НОВАЯ ПЕРЕПИСКА</div><h2>Найти друга</h2>
+    <p class="muted">Введи его имя в чате точно так, как он зарегистрировался.</p>
+    <form id="newChatForm" class="form">
+      <label>Имя друга<input id="friendName" maxlength="24" placeholder="Имя пользователя" required></label>
+      <button class="primary" type="submit">Открыть чат <span>→</span></button>
+    </form>
+    <div id="newChatStatus" class="status"></div>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
